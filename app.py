@@ -2,14 +2,66 @@
 
 import base64
 import os
-from pathlib import Path
 
 import streamlit as st
 
 from chatbot import ChatError, create_client, get_reply
 
 st.set_page_config(page_title="AutoGuide | Your car expert", page_icon="🚘", layout="centered")
-st.html(Path(__file__).with_name("styles.css"))
+
+# Visual styling is kept in this file so the app never depends on a separate stylesheet.
+STYLES = """
+<style>
+/* Colours and fonts also live in .streamlit/config.toml */
+[data-testid="stMainBlockContainer"] { max-width: 820px; padding-top: 4rem; }
+[data-testid="stAppViewContainer"] {
+  background: radial-gradient(900px 420px at 50% -80px, rgba(255, 90, 54, .16), transparent 70%);
+}
+
+.hero { text-align: center; padding: .5rem 0 .25rem; }
+.hero .badge {
+  display: inline-block; font-size: .7rem; font-weight: 600; letter-spacing: .18em;
+  color: #ff8a6b; border: 1px solid rgba(255, 90, 54, .4); border-radius: 99px; padding: .3rem .9rem;
+}
+.hero h1 { font-size: clamp(2.6rem, 9vw, 4rem); letter-spacing: -.03em; margin: .5rem 0 0; padding: 0; }
+.hero h1 span, .topbar span, .brand span { color: #ff5a36; }
+.hero p { color: #9aa4b5; font-size: 1.05rem; margin: .25rem 0 0; }
+.hero img { width: min(340px, 85%); margin: 1rem auto 0; display: block; }
+
+.topbar, .brand { font-weight: 700; letter-spacing: -.02em; }
+.topbar { font-size: 1.5rem; border-bottom: 1px solid #252b36; padding-bottom: .7rem; }
+.brand { font-size: 1.7rem; }
+
+.st-key-suggestions button {
+  height: 100%; min-height: 6rem; justify-content: flex-start; text-align: left;
+  padding: 1rem 1.1rem; background: #151a23; border: 1px solid #252b36;
+  transition: border-color .15s, transform .15s;
+}
+.st-key-suggestions button:hover { border-color: #ff5a36; transform: translateY(-2px); }
+.st-key-suggestions button > div { justify-content: flex-start; }
+.st-key-suggestions button p { font-size: .9rem; color: #9aa4b5; }
+.st-key-suggestions button strong { font-size: 1rem; color: #e8ecf4; }
+
+[data-testid="stChatMessage"] { padding: 1rem 1.1rem; border-radius: 14px; }
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]),
+[data-testid="stChatMessage"]:has([aria-label="Chat message from assistant"]) {
+  background: #151a23; border: 1px solid #252b36;
+}
+
+@media (prefers-reduced-motion: reduce) { .st-key-suggestions button { transition: none; transform: none !important; } }
+
+[data-testid="stSidebar"] ul { list-style: none; padding-left: 0; }
+[data-testid="stSidebar"] li { margin-left: 0; padding-left: 0; }
+
+/* Phones: keep the title and all starter questions on one screen */
+@media (max-width: 640px) {
+  .hero img { display: none; }
+  .hero h1 { margin-top: .25rem; }
+  .st-key-suggestions button { min-height: 4.75rem; padding: .65rem .9rem; }
+}
+</style>
+"""
+st.html(STYLES)
 
 BOT_AVATAR = ":material/directions_car:"
 USER_AVATAR = ":material/person:"
